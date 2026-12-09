@@ -3,9 +3,9 @@
   "use strict";
 
   var ISSUE_COLORS = {
-    flood: "#b5542d",
-    heat: "#b8842e",
-    water: "#3f6f6d"
+    flood: "#1F5F8B",
+    heat: "#B44F18",
+    water: "#2E6F66"
   };
 
   var ISSUE_LABELS = {
@@ -89,7 +89,7 @@
     hotspots.forEach(function (spot) {
       var marker = L.circleMarker([spot.lat, spot.lng], {
         radius: spot.severity === "high" ? 11 : 8,
-        color: "#faf7f0",
+        color: "#FFFFFF",
         weight: 2,
         fillColor: ISSUE_COLORS[spot.issue],
         fillOpacity: 0.9
