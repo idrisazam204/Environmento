@@ -29,13 +29,17 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="issues.html">Issues</a></li>
           <li><a href="hotspots.html" aria-current="page">Hotspots</a></li>
+          <li><a href="air-forecaster.html">Air Forecaster</a></li>
           <li><a href="data.html">Data</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
-    <svg class="topo-line env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true">
-      <path class="env-wave-line" d="M -140 24 Q -105 15, -70 23.65 Q -35 32, 0 24 Q 35 14, 70 23.65 Q 105 31.5, 140 24.35 Q 175 14.5, 210 23.475 Q 245 32.5, 280 24.175 Q 315 13.5, 350 23.825 Q 385 32, 420 24.525 Q 455 15, 490 23.65 Q 525 32, 560 24 Q 595 14, 630 23.65 Q 665 31.5, 700 24.35 Q 735 14.5, 770 23.475 Q 805 32.5, 840 24.175 Q 875 13.5, 910 23.825 Q 945 32, 980 24.525 Q 1015 15, 1050 23.65 Q 1085 32, 1120 24 Q 1155 14, 1190 23.65 Q 1225 31.5, 1260 24.35 Q 1295 14.5, 1330 23.475 Q 1365 32.5, 1400 24.175" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <svg class="topo-line env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
     </svg>
   </header>
 
@@ -84,7 +88,6 @@
             </tr>
           </thead>
           <tbody>
-            <!-- Populated by js/map.js from data/hotspots.json -->
           </tbody>
         </table>
       </div>
@@ -101,8 +104,11 @@
   </main>
 
   <footer class="site-footer">
-    <svg class="topo-line topo-line--footer env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true">
-      <path class="env-wave-line" d="M -140 24 Q -105 15, -70 23.65 Q -35 32, 0 24 Q 35 14, 70 23.65 Q 105 31.5, 140 24.35 Q 175 14.5, 210 23.475 Q 245 32.5, 280 24.175 Q 315 13.5, 350 23.825 Q 385 32, 420 24.525 Q 455 15, 490 23.65 Q 525 32, 560 24 Q 595 14, 630 23.65 Q 665 31.5, 700 24.35 Q 735 14.5, 770 23.475 Q 805 32.5, 840 24.175 Q 875 13.5, 910 23.825 Q 945 32, 980 24.525 Q 1015 15, 1050 23.65 Q 1085 32, 1120 24 Q 1155 14, 1190 23.65 Q 1225 31.5, 1260 24.35 Q 1295 14.5, 1330 23.475 Q 1365 32.5, 1400 24.175" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <svg class="topo-line topo-line--footer env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
     </svg>
     <div class="wrap site-footer__top">
       <div class="site-footer__grid">
@@ -118,6 +124,7 @@
           <ul>
             <li><a href="issues.html">Issues</a></li>
             <li><a href="hotspots.html">Hotspots map</a></li>
+            <li><a href="air-forecaster.html">Air forecaster</a></li>
             <li><a href="data.html">Data sources</a></li>
             <li><a href="about.html">About &amp; methodology</a></li>
             <li><a href="about.html#privacy">Privacy</a></li>

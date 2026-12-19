@@ -28,13 +28,17 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="issues.html" aria-current="page">Issues</a></li>
           <li><a href="hotspots.html">Hotspots</a></li>
+          <li><a href="air-forecaster.html">Air Forecaster</a></li>
           <li><a href="data.html">Data</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </div>
-    <svg class="topo-line env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true">
-      <path class="env-wave-line" d="M -140 24 Q -105 15, -70 23.65 Q -35 32, 0 24 Q 35 14, 70 23.65 Q 105 31.5, 140 24.35 Q 175 14.5, 210 23.475 Q 245 32.5, 280 24.175 Q 315 13.5, 350 23.825 Q 385 32, 420 24.525 Q 455 15, 490 23.65 Q 525 32, 560 24 Q 595 14, 630 23.65 Q 665 31.5, 700 24.35 Q 735 14.5, 770 23.475 Q 805 32.5, 840 24.175 Q 875 13.5, 910 23.825 Q 945 32, 980 24.525 Q 1015 15, 1050 23.65 Q 1085 32, 1120 24 Q 1155 14, 1190 23.65 Q 1225 31.5, 1260 24.35 Q 1295 14.5, 1330 23.475 Q 1365 32.5, 1400 24.175" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <svg class="topo-line env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
     </svg>
   </header>
 
@@ -49,15 +53,23 @@
     <article class="wrap issue-block issue-block--flood reveal" id="flooding">
       <div>
         <div class="issue-block__icon env-anim" aria-hidden="true">
-          <svg viewBox="0 0 220 160" width="220" height="160" xmlns="http://www.w3.org/2000/svg">
+          <svg class="env-river" viewBox="0 0 220 160" width="220" height="160" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <clipPath id="env-channel"><path d="M 62 12 C 52 48, 72 88, 56 148 L 162 148 C 146 98, 166 52, 152 12 Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#env-channel)" fill="none" stroke="#3A78A6" stroke-width="1.75" stroke-linecap="round">
+              <g class="env-river-level">
+                <g class="env-river-flow">
+                  <path class="env-river-fill" d="M 16 100 Q 28 94, 40 100 Q 52 106, 64 100 Q 76 94, 88 100 Q 100 106, 112 100 Q 124 94, 136 100 Q 148 106, 160 100 Q 172 94, 184 100 Q 196 106, 208 100 Q 220 94, 232 100 Q 244 106, 256 100 L 256 210 L 16 210 Z" fill="#3A78A6" fill-opacity="0.1" stroke="none"/>
+                  <path d="M 16 100 Q 28 94, 40 100 Q 52 106, 64 100 Q 76 94, 88 100 Q 100 106, 112 100 Q 124 94, 136 100 Q 148 106, 160 100 Q 172 94, 184 100 Q 196 106, 208 100 Q 220 94, 232 100 Q 244 106, 256 100"/>
+                </g>
+                <path class="env-river-current" d="M 76 116 Q 88 111, 100 116 Q 112 121, 124 116" opacity="0.6"/>
+                <path class="env-river-current env-river-current--slow" d="M 88 131 Q 98 127, 108 131 Q 118 135, 128 131" opacity="0.35"/>
+              </g>
+            </g>
             <path d="M 62 12 C 52 48, 72 88, 56 148" fill="none" stroke="#1D3A22" stroke-width="1.75" stroke-linecap="round"></path>
             <path d="M 152 12 C 166 52, 146 98, 162 148" fill="none" stroke="#1D3A22" stroke-width="1.75" stroke-linecap="round"></path>
-            <line x1="66" y1="70" x2="152" y2="70" stroke="#A3321F" stroke-width="1.75" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.85"></line>
-            <g class="env-river-water">
-              <path d="M 64 100 Q 76 94, 88 100 Q 100 106, 112 100 Q 124 95, 136 100 Q 144 104, 152 100" fill="none" stroke="#3A78A6" stroke-width="1.75" stroke-linecap="round"></path>
-              <path d="M 76 116 Q 88 111, 100 116 Q 112 121, 124 116" fill="none" stroke="#3A78A6" stroke-width="1.75" stroke-linecap="round" opacity="0.6"></path>
-              <path d="M 88 131 Q 98 127, 108 131" fill="none" stroke="#3A78A6" stroke-width="1.75" stroke-linecap="round" opacity="0.35"></path>
-            </g>
+            <line class="env-flood-mark" x1="66" y1="70" x2="152" y2="70" stroke="#A3321F" stroke-width="1.75" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.85"></line>
           </svg>
         </div>
         <span class="issue-block__label">Flooding</span>
@@ -85,16 +97,21 @@
     <article class="wrap issue-block issue-block--heat reveal" id="heat">
       <div>
         <div class="issue-block__icon env-anim" aria-hidden="true">
-          <svg viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="80" cy="80" r="26" fill="none" stroke="#B44F18" stroke-width="1.75"></circle>
-            <line class="env-sun-ray" style="animation-delay:0s" x1="80.0" y1="42.0" x2="80.0" y2="27.0" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:0.5s" x1="106.9" y1="53.1" x2="119.2" y2="40.8" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:1s" x1="118.0" y1="80.0" x2="131.5" y2="80.0" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:1.5s" x1="106.9" y1="106.9" x2="118.2" y2="118.2" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:2s" x1="80.0" y1="118.0" x2="80.0" y2="131.0" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:2.5s" x1="53.1" y1="106.9" x2="41.5" y2="118.5" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:3s" x1="42.0" y1="80.0" x2="28.0" y2="80.0" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
-            <line class="env-sun-ray" style="animation-delay:3.5s" x1="53.1" y1="53.1" x2="41.1" y2="41.1" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round"></line>
+          <svg class="env-sun" viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <circle class="env-sun-glow" cx="80" cy="80" r="25" fill="#B44F18" fill-opacity="0.08"></circle>
+            <circle class="env-sun-halo" cx="80" cy="80" r="26" fill="none" stroke="#B44F18" stroke-width="1.25" vector-effect="non-scaling-stroke"></circle>
+            <circle class="env-sun-halo env-sun-halo--late" cx="80" cy="80" r="26" fill="none" stroke="#B44F18" stroke-width="1.25" vector-effect="non-scaling-stroke"></circle>
+            <circle class="env-sun-core" cx="80" cy="80" r="26" fill="none" stroke="#B44F18" stroke-width="1.75"></circle>
+            <g class="env-sun-rays" stroke="#B44F18" stroke-width="1.75" stroke-linecap="round">
+              <g transform="rotate(0 80 80)"><line class="env-sun-ray" style="--i:0" x1="80" y1="42" x2="80" y2="27"></line></g>
+              <g transform="rotate(45 80 80)"><line class="env-sun-ray" style="--i:1" x1="80" y1="42" x2="80" y2="24.6"></line></g>
+              <g transform="rotate(90 80 80)"><line class="env-sun-ray" style="--i:2" x1="80" y1="42" x2="80" y2="28.5"></line></g>
+              <g transform="rotate(135 80 80)"><line class="env-sun-ray" style="--i:3" x1="80" y1="42" x2="80" y2="26"></line></g>
+              <g transform="rotate(180 80 80)"><line class="env-sun-ray" style="--i:4" x1="80" y1="42" x2="80" y2="29"></line></g>
+              <g transform="rotate(225 80 80)"><line class="env-sun-ray" style="--i:5" x1="80" y1="42" x2="80" y2="25.6"></line></g>
+              <g transform="rotate(270 80 80)"><line class="env-sun-ray" style="--i:6" x1="80" y1="42" x2="80" y2="28"></line></g>
+              <g transform="rotate(315 80 80)"><line class="env-sun-ray" style="--i:7" x1="80" y1="42" x2="80" y2="25"></line></g>
+            </g>
           </svg>
         </div>
         <span class="issue-block__label">Extreme heat</span>
@@ -122,10 +139,23 @@
     <article class="wrap issue-block issue-block--water reveal" id="stormwater">
       <div>
         <div class="issue-block__icon env-anim" aria-hidden="true">
-          <svg viewBox="0 0 180 120" width="180" height="120" xmlns="http://www.w3.org/2000/svg">
-            <path class="env-drop" style="animation-delay:0s" transform="translate(48 30)" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path class="env-drop" style="animation-delay:0.6s" transform="translate(90 30)" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path class="env-drop" style="animation-delay:1.2s" transform="translate(132 30)" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          <svg class="env-rain" viewBox="0 0 180 120" width="180" height="120" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="env-surface-fade">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="0.18" stop-color="#fff"/>
+                <stop offset="0.82" stop-color="#fff"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="env-surface-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="120"><rect width="180" height="120" fill="url(#env-surface-fade)"/></mask>
+            </defs>
+            <g mask="url(#env-surface-mask)"><path class="env-surface" d="M -30 104 Q -22.5 100.8, -15 104 Q -7.5 107.2, 0 104 Q 7.5 100.8, 15 104 Q 22.5 107.2, 30 104 Q 37.5 100.8, 45 104 Q 52.5 107.2, 60 104 Q 67.5 100.8, 75 104 Q 82.5 107.2, 90 104 Q 97.5 100.8, 105 104 Q 112.5 107.2, 120 104 Q 127.5 100.8, 135 104 Q 142.5 107.2, 150 104 Q 157.5 100.8, 165 104 Q 172.5 107.2, 180 104 Q 187.5 100.8, 195 104 Q 202.5 107.2, 210 104" fill="none" stroke="#2E6F66" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/></g>
+            <g transform="translate(48 26)"><path class="env-drop" style="--i:0" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></g>
+            <g transform="translate(48 104)"><ellipse class="env-splash" style="--i:0" rx="13" ry="3.2" fill="none" stroke="#2E6F66" stroke-width="1.25" vector-effect="non-scaling-stroke"></ellipse></g>
+            <g transform="translate(90 26)"><path class="env-drop" style="--i:1" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></g>
+            <g transform="translate(90 104)"><ellipse class="env-splash" style="--i:1" rx="13" ry="3.2" fill="none" stroke="#2E6F66" stroke-width="1.25" vector-effect="non-scaling-stroke"></ellipse></g>
+            <g transform="translate(132 26)"><path class="env-drop" style="--i:2" d="M 0 -13 C 4.5 -5, 8 0.5, 8 5 A 8 8 0 1 1 -8 5 C -8 0.5, -4.5 -5, 0 -13" fill="none" stroke="#2E6F66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></g>
+            <g transform="translate(132 104)"><ellipse class="env-splash" style="--i:2" rx="13" ry="3.2" fill="none" stroke="#2E6F66" stroke-width="1.25" vector-effect="non-scaling-stroke"></ellipse></g>
           </svg>
         </div>
         <span class="issue-block__label">Stormwater &amp; water quality</span>
@@ -186,8 +216,11 @@
   </main>
 
   <footer class="site-footer">
-    <svg class="topo-line topo-line--footer env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true">
-      <path class="env-wave-line" d="M -140 24 Q -105 15, -70 23.65 Q -35 32, 0 24 Q 35 14, 70 23.65 Q 105 31.5, 140 24.35 Q 175 14.5, 210 23.475 Q 245 32.5, 280 24.175 Q 315 13.5, 350 23.825 Q 385 32, 420 24.525 Q 455 15, 490 23.65 Q 525 32, 560 24 Q 595 14, 630 23.65 Q 665 31.5, 700 24.35 Q 735 14.5, 770 23.475 Q 805 32.5, 840 24.175 Q 875 13.5, 910 23.825 Q 945 32, 980 24.525 Q 1015 15, 1050 23.65 Q 1085 32, 1120 24 Q 1155 14, 1190 23.65 Q 1225 31.5, 1260 24.35 Q 1295 14.5, 1330 23.475 Q 1365 32.5, 1400 24.175" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+    <svg class="topo-line topo-line--footer env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
     </svg>
     <div class="wrap site-footer__top">
       <div class="site-footer__grid">
@@ -203,6 +236,7 @@
           <ul>
             <li><a href="issues.html">Issues</a></li>
             <li><a href="hotspots.html">Hotspots map</a></li>
+            <li><a href="air-forecaster.html">Air forecaster</a></li>
             <li><a href="data.html">Data sources</a></li>
             <li><a href="about.html">About &amp; methodology</a></li>
             <li><a href="about.html#privacy">Privacy</a></li>

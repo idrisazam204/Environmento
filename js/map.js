@@ -1,4 +1,3 @@
-//Map Code, no need for edit, besides changes to color and size?
 (function () {
   "use strict";
 
@@ -69,7 +68,6 @@
     var marker = markerById[spot.id];
     if (!marker) return;
     if (!map.hasLayer(marker)) return;
-    //Change duration time if need be
     map.flyTo([spot.lat, spot.lng], 14, { duration: 0.6 });
     marker.openPopup();
 

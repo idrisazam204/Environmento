@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Forecaster | Environmento</title>
+  <meta name="description" content="A next-day air quality (PM2.5) forecaster for Howard County, Maryland. Enter today's reading and tomorrow's weather, and a machine-learning model running in your browser predicts tomorrow's fine-particle pollution and AQI category.">
+  <link rel="icon" href="../assets/images/environmento-emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__bar">
+      <a class="brand" href="../index.html">
+        <img class="brand__logo" src="../assets/images/environmento-emblem.svg" alt="" width="40" height="46">
+        <span class="brand__text">
+          <span class="brand__name">Environmento</span>
+          <span class="brand__tagline">Community, technology and nature</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" type="button">
+        <span class="visually-hidden">Toggle menu</span>&#9776;
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="hotspots.html">Hotspots</a></li>
+          <li><a href="air-forecaster.html" aria-current="page">Air Forecaster</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <svg class="topo-line env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
+    </svg>
+  </header>
+
+  <main id="main" class="aqf">
+    <div class="wrap page-head reveal">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / Air Forecaster</p>
+      <span class="eyebrow">Next-day PM2.5 forecast</span>
+      <h1>Tomorrow&rsquo;s air in Howard County</h1>
+      <p class="page-head__lede">A machine-learning model trained on 11 years of EPA monitor data predicts tomorrow&rsquo;s fine-particle pollution (PM2.5). Enter today&rsquo;s reading and tomorrow&rsquo;s forecast; the model runs right here in your browser.</p>
+    </div>
+
+    <section class="wrap section--tight" aria-label="Forecaster">
+      <div class="aqf-tool">
+        <form class="aqf-form" id="form" autocomplete="off">
+          <div class="aqf-presets">
+            <span class="filter-bar__label">Try a sample day:</span>
+            <div class="aqf-chips" id="presets"></div>
+          </div>
+          <div class="aqf-fields">
+            <label class="is-today">Today's PM2.5 (µg/m³)<input id="pm" type="number" step="0.1" min="0" max="300" inputmode="decimal"></label>
+            <label>Forecast for<input id="date" type="date"></label>
+            <label>Tomorrow's high (°F)<input id="tmax" type="number" step="1"></label>
+            <label>Tomorrow's low (°F)<input id="tmin" type="number" step="1"></label>
+            <label>Max wind (mph)<input id="wind" type="number" step="1" min="0" max="60"></label>
+            <label>Wind coming from<select id="dir"></select></label>
+            <label>Rain (inches)<input id="rain" type="number" step="0.05" min="0" max="5"></label>
+            <label>Humidity (%)<input id="hum" type="number" step="1" min="5" max="100"></label>
+            <label>Cloud cover (%)<input id="cloud" type="number" step="5" min="0" max="100"></label>
+            <label>Air pressure trend<select id="pres">
+              <option value="-8">Falling fast (storm coming)</option><option value="-3">Falling</option>
+              <option value="0" selected>Steady</option><option value="3">Rising</option>
+              <option value="8">Rising fast (front just passed)</option></select></label>
+          </div>
+          <p class="aqf-hint">Starts with sample values. Look up today&rsquo;s PM2.5 on <a href="https://www.airnow.gov/?city=Columbia&amp;state=MD&amp;country=USA" target="_blank" rel="noopener">AirNow</a> (use the PM2.5 concentration, not the AQI number) and tomorrow&rsquo;s weather on the <a href="https://forecast.weather.gov/MapClick.php?lat=39.143&amp;lon=-76.846" target="_blank" rel="noopener">National Weather Service</a>.</p>
+        </form>
+
+        <div class="aqf-readout" aria-live="polite">
+          <div>
+            <div class="lbl" id="for">Forecast PM2.5</div>
+            <div class="big" id="val">–<small>µg/m³</small></div>
+          </div>
+          <div class="cat"><span class="dot" id="dot"></span><span id="catname">–</span></div>
+          <div>
+            <div class="scale" id="scale"><div class="pin" id="pin"></div></div>
+            <div class="ticks" id="ticks"></div>
+          </div>
+          <div class="delta" id="delta"></div>
+          <div class="sens">
+            <div class="lbl">Same day, different wind speeds</div>
+            <svg id="sens" role="img" aria-label="Forecast PM2.5 as wind speed changes"></svg>
+          </div>
+          <p class="note">On ordinary days the model is usually within about 2 µg/m³. It cannot see wildfire smoke; if smoke is in the news, trust the official forecast.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>This is a community education tool, not an official air quality forecast.</strong> For official forecasts and health alerts, use <a href="https://www.airnow.gov/" target="_blank" rel="noopener">AirNow</a>.
+      </div>
+    </section>
+
+    <section class="wrap section aqf-rule reveal">
+      <span class="eyebrow">How well it works</span>
+      <h2>It beats &ldquo;same as today&rdquo; by 30%</h2>
+      <p class="aqf-lede">The model was tested on three years it never saw during training (2023&ndash;2025, 1,033 days). The simplest honest guess is that tomorrow will match today; any model has to beat that to be worth using.</p>
+      <div class="stat-strip" id="figs"></div>
+      <div class="filter-bar" role="group" aria-label="Time period shown in the chart">
+        <span class="filter-bar__label">Show:</span>
+        <div class="aqf-chips" id="tabs"></div>
+      </div>
+      <div class="aqf-chart">
+        <div class="aqf-legend">
+          <span><i style="background:var(--ink)"></i>Actual</span>
+          <span><i style="background:var(--river)"></i>Model forecast</span>
+          <span><i style="background:var(--heat)"></i>&ldquo;Same as today&rdquo;</span>
+        </div>
+        <svg id="ts" role="img" aria-label="Actual vs forecast PM2.5"></svg>
+        <div class="aqf-tip" id="tip"></div>
+      </div>
+      <p class="aqf-caption" id="cap"></p>
+    </section>
+
+    <section class="wrap section aqf-rule reveal">
+      <div class="aqf-split">
+        <div>
+          <h3>Average error by model</h3>
+          <p class="aqf-sub">Mean absolute error on 2023&ndash;2025, µg/m³. Lower is better.</p>
+          <div class="aqf-bars" id="models"></div>
+        </div>
+        <div>
+          <h3>What the model listens to</h3>
+          <p class="aqf-sub">Share of the full model&rsquo;s predictive gain, top 8 features.</p>
+          <div class="aqf-bars" id="imp"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section aqf-rule">
+      <div class="teasers__head reveal">
+        <div>
+          <span class="eyebrow">Patterns in the data</span>
+          <h2>What it learned about local air</h2>
+        </div>
+      </div>
+      <div class="teaser-grid">
+        <article class="teaser reveal">
+          <h3>Wind is the cleaner</h3>
+          <p>Calm days carry more than twice the PM2.5 of very windy days. Southwest winds from the DC and I-95 corridor bring the dirtiest air; northwest winds behind cold fronts bring the cleanest.</p>
+        </article>
+        <article class="teaser reveal">
+          <h3>Summer is the worst season</h3>
+          <p>Heat and sunlight drive chemistry that forms particles, so June and July run highest. Winter has a smaller bump when cold, still air traps pollution near the ground.</p>
+        </article>
+        <article class="teaser reveal">
+          <h3>Smoke is the blind spot</h3>
+          <p>On June 8, 2023, Canadian wildfire smoke pushed PM2.5 to about 109 µg/m³, the worst air in Maryland in decades. The model said 13. Local weather has no signal for distant fires.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section--tight prose reveal">
+      <span class="eyebrow">Methodology</span>
+      <h2>How the model was built</h2>
+      <p>The model is LightGBM with 13 features, trained on 2015&ndash;2022 and tested on 2023&ndash;2025, using daily PM2.5 from the Howard County Near Road monitor in North Laurel<sup><a href="#cite-1">1</a></sup> and historical weather<sup><a href="#cite-2">2</a></sup>. This web version scores slightly below the full research model (2.10 vs 2.00 µg/m³ average error) because it uses only inputs a visitor can look up.</p>
+    </section>
+
+    <section class="wrap citations">
+      <h2>Sources</h2>
+      <ol>
+        <li id="cite-1">U.S. Environmental Protection Agency, <em>Air Quality System</em>: daily PM2.5, Howard County Near Road monitor (North Laurel), 2015&ndash;2025. <a href="https://www.epa.gov/aqs" target="_blank" rel="noopener">epa.gov/aqs</a></li>
+        <li id="cite-2">Open-Meteo historical weather API (ERA5 reanalysis), licensed CC BY 4.0. <a href="https://open-meteo.com/" target="_blank" rel="noopener">open-meteo.com</a></li>
+        <li id="cite-3">AirNow, official current air quality and forecasts. <a href="https://www.airnow.gov/" target="_blank" rel="noopener">airnow.gov</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="topo-line topo-line--footer env-anim" viewBox="0 0 1200 48" width="1200" height="48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g class="topo-line__swell" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path class="env-wave-line env-wave-line--back" d="M 0 26 Q 47.5 17, 95 26 Q 142.5 33, 190 26 Q 237.5 17, 285 26 Q 332.5 33, 380 26 Q 427.5 17, 475 26 Q 522.5 33, 570 26 Q 617.5 17, 665 26 Q 712.5 33, 760 26 Q 807.5 17, 855 26 Q 902.5 33, 950 26 Q 997.5 17, 1045 26 Q 1092.5 33, 1140 26 Q 1187.5 17, 1235 26 Q 1282.5 33, 1330 26 Q 1377.5 17, 1425 26 Q 1472.5 33, 1520 26" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path class="env-wave-line" d="M 0 24 Q 35 7, 70 24 Q 105 39, 140 24 Q 175 6, 210 24 Q 245 40, 280 24 Q 315 7, 350 24 Q 385 39, 420 24 Q 455 6, 490 24 Q 525 40, 560 24 Q 595 7, 630 24 Q 665 39, 700 24 Q 735 6, 770 24 Q 805 40, 840 24 Q 875 7, 910 24 Q 945 39, 980 24 Q 1015 6, 1050 24 Q 1085 40, 1120 24 Q 1155 7, 1190 24 Q 1225 39, 1260 24 Q 1295 6, 1330 24 Q 1365 40, 1400 24 Q 1435 7, 1470 24 Q 1505 39, 1540 24" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </g>
+    </svg>
+    <div class="wrap site-footer__top">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__brand">
+            <img src="../assets/images/environmento-emblem.svg" alt="" width="38" height="44">
+            <span>Environmento</span>
+          </div>
+          <p>A community education project connecting Howard County residents to the climate data their own county already collects.</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="issues.html">Issues</a></li>
+            <li><a href="hotspots.html">Hotspots map</a></li>
+            <li><a href="air-forecaster.html">Air forecaster</a></li>
+            <li><a href="data.html">Data sources</a></li>
+            <li><a href="about.html">About &amp; methodology</a></li>
+            <li><a href="about.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Official tools</h2>
+          <ul>
+            <li><a href="https://climateforward.howardcountymd.gov/" target="_blank" rel="noopener">Climate Forward dashboard</a></li>
+            <li><a href="https://data.howardcountymd.gov/" target="_blank" rel="noopener">Howard County Open Data</a></li>
+            <li><a href="https://data.imap.maryland.gov/" target="_blank" rel="noopener">Maryland iMAP catalog</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap site-footer__bottom">
+      <span>&copy; <span id="current-year">2026</span> Environmento. A community project, not a government publication.</span>
+      <span>Data last reviewed 2026-07-06.</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/forecaster.js"></script>
+</body>
+</html>
